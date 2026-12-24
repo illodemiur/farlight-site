@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070e26">
+<meta name="description" content="Farlight. Сайт готовится к запуску.">
+<title>Farlight — скоро открытие</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070e26'/%3E%3Cpath d='M32 3 Q34 29 60 32 Q34 35 32 61 Q30 35 4 32 Q30 29 32 3' fill='%23ffcb92'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#05091a;color:#fff9ef;font-family:Arial,"Segoe UI",sans-serif}
+main{position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100dvh;min-height:320px;background:linear-gradient(#070e26,#2d4d88 38%,#ff9870 60%,#132247 62%,#06091b)}
+canvas,.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+canvas{z-index:-3}.sky{z-index:-2}
+.edge{position:absolute;top:max(env(safe-area-inset-top),clamp(16px,4.2vh,54px));left:5vw;right:5vw;display:flex;justify-content:space-between;align-items:center}
+.brand{width:53px;height:53px;filter:drop-shadow(0 1px 5px #fff3)}
+button{font:500 15px/1 "Segoe UI",Arial,sans-serif;cursor:pointer;background:none;color:#fff;border:0;display:flex;align-items:center;gap:11px;min-height:48px;padding:0 6px;transition:opacity .2s}
+button[hidden]{display:none}
+button:focus-visible{outline:2px solid currentColor;outline-offset:4px}button:hover{opacity:.78}
+button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;transition:transform .48s}
+button:active svg{transform:rotate(35deg)}
+[data-dawn] .sun,main:not([data-dawn]) .moon{display:none}
+h1,p{margin:0;text-align:center;position:absolute;left:0;right:0}
+h1{font-family:"Arial",Helvetica,sans-serif;font-size:min(16.8vw,22vh);font-weight:700;letter-spacing:-.067em;padding-right:.067em;line-height:1.15;top:34%;transform:translateY(-50%);animation:reveal .9s cubic-bezier(.25,.7,.25,1) both;text-shadow:0 3px 24px #12154215}
+p{bottom:max(calc(env(safe-area-inset-bottom) + 22px),7vh);font:500 clamp(15px,1.3vw,20px)/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.01em;color:#fff9ef;text-shadow:0 1px 9px #080f2b}
+.star{position:absolute;width:3px;height:3px;background:#fff9e4;opacity:.5;animation:twinkle 5.3s ease-in-out infinite alternate;border-radius:100%}
+.star:before,.star:after{content:"";position:absolute;background:inherit;left:1px;top:-3px;height:9px;width:1px}.star:after{transform:rotate(90deg)}
+.meteor{position:absolute;top:14%;left:77%;width:min(17vw,14vh);height:1.3px;background:linear-gradient(90deg,#fff,transparent);transform-origin:left center;opacity:0;animation:shoot 13s 1.3s linear infinite}
+.meteor:before{content:"";position:absolute;left:0;width:2px;height:2px;box-shadow:0 0 7px 2px #fff9;background:white}
+.meteor.second{top:26%;left:26%;animation-delay:7.6s;animation-duration:19s}
+.sky{transition:opacity .75s}[data-dawn] .sky{opacity:.13}
+@keyframes reveal{from{opacity:0;transform:translateY(-40%)}}
+@keyframes twinkle{0%,30%{opacity:.15;transform:scale(.45)}80%,100%{opacity:.96;transform:scale(1.1)}}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-23deg) scaleX(.1)}1.7%{opacity:.92;transform:translate(-5.3vw,2.25vw) rotate(-23deg)}5%{opacity:0;transform:translate(-18vw,7.64vw) rotate(-23deg) scaleX(.5)}100%{opacity:0}}
+@media(max-aspect-ratio:4/5){h1{font-size:22.8vw;top:36%}.edge{left:6vw;right:6vw}.brand{width:42px;height:42px}p{bottom:max(9vh,calc(env(safe-area-inset-bottom) + 22px))}}
+@media(max-height:500px){.edge{top:6px}.brand{width:35px;height:35px}h1{top:33%}p{bottom:5vh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <canvas aria-hidden="true"></canvas>
+  <div class="sky" aria-hidden="true"><i class="meteor"></i><i class="meteor second"></i></div>
+  <div class="edge">
+    <svg class="brand" role="img" aria-label="Полярная звезда" viewBox="0 0 64 64" fill="currentColor">
+      <path d="M31 2C33 26 35 29 60 31C35 33 33 36 31 60C29 36 27 33 2 31C27 29 29 26 31 2Z"/>
+      <path d="M17 15L38 35 45 45 35 38ZM45 15L38 26 17 45 24 35Z"/>
+    </svg>
+    <button type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g>
+        <path class="moon" d="M20.7 14.5A9.1 9.1 0 0 1 9.5 3.3a9 9 0 1 0 11.2 11.2Z"/>
+      </svg><span>Рассвет</span>
+    </button>
+  </div>
+  <h1>Farlight</h1>
+  <p>Сайт готовится к запуску</p>
+</main>
+<script>
+(()=>{
+  const main=document.querySelector('main'),canvas=document.querySelector('canvas'),sky=document.querySelector('.sky');
+  const ctx=canvas.getContext('2d',{alpha:false}),switcher=document.querySelector('button');
+  if(!ctx)return;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let dawn=false, seed=91, resizeWait;
+  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  for(let i=0;i<14;i++){
+    const star=document.createElement('i');star.className='star';
+    star.style.left=(3+94*random())+'%';star.style.top=(5+random()*42)+'%';
+    star.style.animationDelay=(-random()*10)+'s';star.style.animationDuration=(2.7+random()*5)+'s';sky.appendChild(star);
+  }
+  function draw(){
+    seed=84;
+    const w=main.clientWidth,h=main.clientHeight,unit=Math.min(w,h),horizon=h*.635,dpr=Math.min(2,devicePixelRatio||1,2400/Math.max(w,h));
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    const grad=(from,to,stops)=>{const g=ctx.createLinearGradient(0,from,0,to);for(const [k,col] of stops)g.addColorStop(k,col);return g};
+    function glow(x,y,rx,ry,col){
+      ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);const g=ctx.createRadialGradient(0,0,0,0,0,1);
+      col.forEach(([p,c])=>g.addColorStop(p,c));ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
+    }
+    ctx.fillStyle=grad(0,horizon,dawn?[[0,'#173552'],[.46,'#4689a8'],[.76,'#ffc68a'],[1,'#ff8154']]:
+      [[0,'#040820'],[.38,'#132657'],[.64,'#3b5796'],[.8,'#aa7cac'],[.91,'#fe8c77'],[1,'#ffc17e']]);
+    ctx.fillRect(0,0,w,h);
+    for(let i=0;i<w*h/690;i++){
+      const x=random()*w,y=random()*horizon*.9,r=Math.pow(random(),5)*1.1+.2;
+      ctx.globalAlpha=(dawn?.15:.85)*random()*(1-y/horizon);ctx.fillStyle='#fffbec';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    const sx=w*.5,sy=horizon-unit*(dawn?.088:.043),radius=unit*(dawn?.062:.046);
+    glow(sx,sy,w*.44,h*.27,[[0,'#ffdb85'],[.16,'#ffbd7199'],[.52,'#ff6c5442'],[1,'#ff574000']]);
+    for(let i=0;i<100;i++){
+      let x=random()*w, y=horizon*(.72+random()*.27),rx=w*(.014+.14*random());
+      glow(x,y,rx,1+random()*h*.006,[[0,i%3?'#ffc18118':'#40346620'],[1,'#ffc19c00']]);
+    }
+    glow(sx,sy,radius*2.6,radius*2.6,[[0,'#fffada'],[.34,'#ffe381ce'],[.65,'#ff9b5548'],[1,'#ffbe6c00']]);
+    ctx.fillStyle=grad(sy-radius,sy+radius,[[0,'#ffffe8'],[1,'#ffd583']]);ctx.beginPath();ctx.arc(sx,sy,radius,0,Math.PI*2);ctx.fill();
+    const ridge=(points,amount,color,trees=false)=>{
+      let vals=points.map(v=>v*h);
+      for(let j=0;j<9;j++){
+        const next=[vals[0]];
+        for(let i=1;i<vals.length;i++)next.push((vals[i-1]+vals[i])*.5+(random()-.5)*amount*unit,vals[i]);
+        amount*=.555; vals=next;
+      }
+      ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(-2,h+2);
+      for(let i=0;i<vals.length;i++)ctx.lineTo(w*i/(vals.length-1),vals[i]);
+      ctx.lineTo(w+2,h+2);ctx.closePath();ctx.fill();
+      if(trees)for(let i=0;i<w*.53;i++){
+        const x=random()*w,y=vals[Math.floor((vals.length-1)*x/w)]+1;
+        const z=unit*(.004+Math.pow(random(),4)*.03);
+        ctx.beginPath();ctx.moveTo(x-z*.17,y+2);ctx.lineTo(x,y-z);ctx.lineTo(x+z*.17,y+2);ctx.fill();
+      }
+    };
+    ridge([.51,.49,.548,.533,.581,.564,.599,.628,.617,.594,.565,.538,.57,.505,.468],.043,dawn?'#ad7469':'#965571');
+    ridge([.478,.53,.555,.585,.57,.616,.64,.641,.616,.6,.54,.526,.47],.044,dawn?'#775470':'#5d426e');
+    ridge([.52,.577,.566,.612,.633,.651,.646,.618,.59,.56,.52],.029,dawn?'#584467':'#393362');
+    ctx.fillStyle=grad(horizon,h,[[0,dawn?'#ffb56f':'#ffb282'],[.058,dawn?'#c88075':'#b26a88'],[.23,dawn?'#69587b':'#494077'],[.51,'#19284a'],[1,'#050a1c']]);
+    ctx.fillRect(0,horizon,w,h-horizon);
+    glow(sx,horizon,w*.16,h*.26,[[0,'#ffdf95'],[.39,'#ff9c6a70'],[1,'#c5687200']]);
+    for(let i=0;i<w*7;i++){
+      const y=random(),x=random()*w,dy=horizon+y*y*(h-horizon);
+      ctx.fillStyle=i%2?'#151b45':'#ffe0ae';ctx.globalAlpha=(.04+random()*.21)*(1-y*y);
+      ctx.fillRect(x,dy,random()*w*(.004+.028*y),.4+random()*.85);
+    }
+    for(let i=0;i<790;i++){
+      const d=random(),x=sx+(random()+random()+random()-1.5)*unit*(.056+d*.16),y=horizon+Math.pow(d,1.8)*h*.245;
+      ctx.globalAlpha=random()*(1-d)*.91;ctx.fillStyle=d<.33?'#fffad4':'#ffc28b';
+      ctx.fillRect(x,y,unit*(.002+random()*.025),.6+random()*1.25);
+    }
+    ctx.globalAlpha=1;
+    ridge([.505,.555,.62,.644,.708,.959,1.02,.732,.643,.611,.582,.535],.027,dawn?'#363455':'#20234c',true);
+    ridge([.58,.625,.65,.704,.742,.888,.79,.719,.68,.603,.565],.034,dawn?'#1f213e':'#101833',true);
+    ridge([.633,.679,.716,.789,.833,.89,.87,.79,.735,.675,.649],.04,grad(.63*h,h,[[0,dawn?'#15172d':'#080f28'],[1,'#030614']]),true);
+    const grain=ctx.createImageData(160,160);
+    for(let i=0;i<grain.data.length;i+=4){grain.data[i]=grain.data[i+1]=grain.data[i+2]=random()>.5?255:0;grain.data[i+3]=Math.floor(random()*10)}
+    const tile=document.createElement('canvas');tile.width=tile.height=160;tile.getContext('2d').putImageData(grain,0,0);
+    ctx.fillStyle=ctx.createPattern(tile,'repeat');ctx.fillRect(0,0,w,h);
+  }
+  draw();switcher.hidden=false;
+  switcher.onclick=()=>{
+    const change=()=>{dawn=!dawn;main.toggleAttribute('data-dawn',dawn);switcher.querySelector('span').textContent=dawn?'Сумерки':'Рассвет';draw()};
+    if(document.startViewTransition&&!motion.matches){
+      const transition=document.startViewTransition(change);
+      transition.ready.catch(error=>{
+        if(!['AbortError','InvalidStateError'].includes(error.name))console.error(error);
+      });
+    }else change();
+  };
+  window.addEventListener('resize',()=>{clearTimeout(resizeWait);resizeWait=setTimeout(draw,100)});
+})();
+</script>
+</body>
+</html>
